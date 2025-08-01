@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- DataTables core CSS (no Bootstrap) -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans p-8">
+
+<div class="max-w-6xl mx-auto bg-white p-6 rounded-lg shadow-md">
+    <a th:href="@{/addEmployeeForm}" class="p-3 bg-gray-300 rounded-xl hover:bg-gray-400">Add Employee</a>
+    <h2 class="text-2xl font-bold mb-4 text-center">Employee List</h2>
+    <hr class="mb-4 border-gray-300">
+
+    <table id="emptable" class="stripe hover w-full">
+        <thead>
+        <tr class="bg-gray-200 text-left">
+            <th class="px-4 py-2">ID</th>
+            <th class="px-4 py-2">Name</th>
+            <th class="px-4 py-2">Email</th>
+            <th class="px-4 py-2">Department</th>
+            <th class="px-4 py-2">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="employee: ${employees}" class="hover:bg-gray-100">
+            <td class="px-4 py-2" th:text="${employee.id}"></td>
+            <td class="px-4 py-2" th:text="${employee.name}"></td>
+            <td class="px-4 py-2" th:text="${employee.email}"></td>
+            <td class="px-4 py-2" th:text="${employee.department}"></td>
+            <td class="px-4 py-2">
+                <a th:href="@{/showUpdateForm(id=${employee.id})}" class="bg-blue-300 px-3 py-1 rounded hover:bg-blue-400">Update</a>
+                <a th:href="@{/deleteEmployee(id=${employee.id})}" class="bg-red-300 px-3 py-1 rounded hover:bg-red-400">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!-- Init DataTable -->
+<script>
+    $(document).ready(function() {
+        $('#emptable').DataTable();
+    });
+</script>
+
+</body>
+</html>
